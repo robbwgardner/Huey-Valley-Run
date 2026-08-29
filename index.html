@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Valley Run — Sequence Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Overcast monsoon: blown pale sky, wet grey-green, caution-lamp red. */
+  --paper:      #e6e7e1;
+  --paper-warm: #dfe0d8;
+  --panel:      #f2f2ee;
+  --rule:       #c3c6ba;
+  --rule-soft:  #d5d7cd;
+  --ink:        #23261f;
+  --ink-soft:   #5d6355;
+  --ink-faint:  #878d7c;
+  --caution:    #c02617;
+  --caution-dim:#e8b4ae;
+  --slate:      #2b3129;
+
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --measure: 70ch;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--caution)}
+a:focus-visible{outline:2px solid var(--caution); outline-offset:3px}
+.wrap{max-width:1200px; margin:0 auto; padding:0 var(--gutter)}
+
+/* ── HEADER ───────────────────────────────────────────── */
+.head{
+  border-bottom:3px solid var(--slate);
+  padding:clamp(2rem,6vw,4.5rem) 0 clamp(1.5rem,4vw,2.5rem);
+}
+.stamp{
+  display:inline-block; font-family:var(--mono); font-size:.62rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  border:1px solid var(--caution); color:var(--caution);
+  padding:.3rem .7rem; margin-bottom:1.75rem;
+}
+.head h1{
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+  font-size:clamp(2.8rem,10vw,7rem); line-height:.9; letter-spacing:-.005em;
+  margin:0 0 .35rem; color:var(--slate);
+}
+.head h1 em{font-style:normal; color:var(--caution)}
+.head .sub{
+  font-family:var(--display); font-weight:400; font-size:clamp(1rem,2.4vw,1.4rem);
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 2rem;
+}
+.head .lede{font-size:clamp(1rem,1.5vw,1.12rem); max-width:var(--measure); margin:0; color:var(--ink)}
+
+.rail{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  border:1px solid var(--rule); border-bottom:none; margin-top:2.5rem;
+}
+.rail div{border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); padding:.75rem .9rem; background:var(--panel)}
+.rail div:last-child{border-right:none}
+.rail dt{font-family:var(--mono); font-size:.58rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 .25rem}
+.rail dd{font-family:var(--display); font-size:1.3rem; font-weight:600; margin:0; color:var(--slate)}
+
+/* ── SECTIONS ─────────────────────────────────────────── */
+.band{padding:clamp(2.5rem,7vw,5rem) 0; border-bottom:1px solid var(--rule)}
+.bhead{display:flex; gap:1.25rem; align-items:baseline; margin:0 0 2rem; flex-wrap:wrap}
+.bhead .n{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.16em;
+  color:var(--caution); border:1px solid var(--caution-dim); padding:.2rem .5rem;
+}
+.bhead h2{
+  font-family:var(--display); font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.7rem,4.5vw,2.9rem); line-height:1; margin:0; color:var(--slate);
+}
+.bhead p{width:100%; color:var(--ink-soft); max-width:var(--measure); margin:.4rem 0 0}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1.05rem}
+.prose strong{font-weight:600; color:var(--slate)}
+
+/* ── MEDIA ────────────────────────────────────────────── */
+figure{margin:0}
+figcaption{
+  font-family:var(--mono); font-size:.63rem; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-faint); padding-top:.5rem;
+}
+.shot{display:block; width:100%; height:auto; border:1px solid var(--rule); background:var(--panel)}
+.lead{margin-top:2.5rem}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1.75rem; margin-top:2rem}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:2rem}
+.reels{display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:1.75rem; margin-top:2rem}
+.reels video{display:block; width:100%; height:auto; border:1px solid var(--rule); background:#000}
+.slug{font-family:var(--display); text-transform:uppercase; font-weight:600; font-size:1.2rem; margin:0 0 .4rem; color:var(--slate)}
+.slug span{font-family:var(--mono); font-size:.62rem; letter-spacing:.12em; color:var(--caution); display:block; font-weight:400; margin-bottom:.15rem}
+
+.missing{
+  border:1px dashed var(--rule); background:var(--paper-warm);
+  padding:2rem 1.25rem; text-align:center;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-faint);
+}
+
+/* ── NOTE LOG ─────────────────────────────────────────── */
+.log{list-style:none; margin:2rem 0 0; padding:0; counter-reset:note}
+.log li{
+  display:grid; grid-template-columns:3.5rem 1fr; gap:1.25rem;
+  border-top:1px solid var(--rule); padding:1.15rem 0;
+}
+.log li:last-child{border-bottom:1px solid var(--rule)}
+.log li::before{
+  counter-increment:note; content:"N-" counter(note,decimal-leading-zero);
+  font-family:var(--mono); font-size:.68rem; color:var(--caution); letter-spacing:.06em; padding-top:.25rem;
+}
+.log h3{font-family:var(--display); text-transform:uppercase; font-weight:600; font-size:1.25rem; margin:0 0 .3rem; color:var(--slate)}
+.log p{margin:0; color:var(--ink-soft); font-size:.95rem}
+.log .why{
+  display:block; margin-top:.55rem; padding-left:.8rem; border-left:3px solid var(--caution-dim);
+  font-size:.88rem; color:var(--ink-soft);
+}
+.log .why b{color:var(--slate); font-weight:600}
+
+/* ── RULES ────────────────────────────────────────────── */
+.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); margin-top:2rem}
+.rule{background:var(--panel); padding:1.35rem 1.45rem}
+.rule h3{font-family:var(--display); font-weight:600; text-transform:uppercase; font-size:1.15rem; margin:0 0 .5rem; color:var(--slate)}
+.rule p{margin:0; font-size:.92rem; color:var(--ink-soft)}
+.rule code{
+  font-family:var(--mono); font-size:.78rem; display:block; margin-top:.65rem;
+  padding:.5rem .6rem; background:var(--paper-warm); border-left:3px solid var(--caution-dim); color:var(--ink);
+}
+.rule code.no{border-left-color:var(--rule); color:var(--ink-faint)}
+
+/* ── BEATS ────────────────────────────────────────────── */
+.beats{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem}
+.beat{border-top:3px solid var(--slate); padding-top:.9rem}
+.beat .t{font-family:var(--mono); font-size:.65rem; letter-spacing:.14em; color:var(--caution); text-transform:uppercase}
+.beat h3{font-family:var(--display); text-transform:uppercase; font-weight:600; font-size:1.3rem; margin:.2rem 0 .4rem; color:var(--slate)}
+.beat p{margin:0; font-size:.93rem; color:var(--ink-soft)}
+
+/* ── TABLE ────────────────────────────────────────────── */
+.scroller{overflow-x:auto}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:.87rem; margin-top:1.5rem}
+th,td{text-align:left; padding:.65rem .85rem; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--mono); font-size:.62rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-faint); font-weight:500; border-bottom:2px solid var(--slate)}
+td{color:var(--ink-soft)}
+td:first-child{font-family:var(--display); font-size:1.05rem; font-weight:500; text-transform:uppercase; color:var(--slate); white-space:nowrap}
+td.id{font-family:var(--mono); font-size:.74rem; color:var(--ink-faint)}
+
+footer{padding:clamp(2rem,5vw,3.5rem) 0 4rem}
+footer p{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 .4rem}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <span class="stamp">Sequence record · Huey-Pilot-Hero</span>
+    <h1>The<br>Valley<br><em>Run</em></h1>
+    <p class="sub">UH-1B low-level · monsoon · ambush</p>
+    <p class="lede">A six-second shot from behind two pilots flying fast and low up a karst valley, and the ambush that breaks it. Four plates, two motion passes, and a long list of notes — most of which were about making things physically true rather than making them look better.</p>
+
+    <dl class="rail">
+      <div><dt>Duration</dt><dd>6 sec</dd></div>
+      <div><dt>Format</dt><dd>21:9</dd></div>
+      <div><dt>Rate</dt><dd>24 fps</dd></div>
+      <div><dt>Res</dt><dd>720p</dd></div>
+      <div><dt>Stock</dt><dd>16mm</dd></div>
+      <div><dt>Plates</dt><dd>4</dd></div>
+    </dl>
+
+    <figure class="lead">
+      <img class="shot" loading="lazy"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_071725_90c52520-6d05-409f-8671-92aae4634e4a.png"
+        alt="Approved plate: view from high in the Huey cabin behind two pilots, looking down over jungle canopy and karst peaks under overcast sky.">
+      <figcaption>Approved plate · job 90c52520</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">01</span><h2>Reference</h2>
+      <p>Archival cockpit stills established the grammar; location footage established the terrain.</p>
+    </div>
+
+    <div class="prose">
+      <p><strong>What the archival cockpit stills established.</strong> Camera tucked behind and slightly to one side at helmet height. The pilot as pure silhouette &mdash; helmet dome, ear cup, boom mic profile, and nothing else. An extreme exposure split, interior crushed against blown-out glass. Airframe structure &mdash; window pillars, doorframe posts, overhead console, wiper arms &mdash; carving the frame as hard black graphic shapes. One dominant figure rather than two. Soft, low-resolution, grainy, letterboxed wide.</p>
+      <p><strong>What had to change for this shot.</strong> Those references are all level, looking out at sky. Tilting down to see canopy narrows the exposure gap, because canopy is dark where sky is bright &mdash; so the silhouette weakens. Keeping a deliberate band of horizon along the top of the windscreen preserved enough brightness to hold it, and gave the speed something to measure against.</p>
+      <p><strong>The terrain language</strong> came from footage shot in Vang Vieng, Laos: forested limestone karst pinnacles with pale cliff faces breaking through the vegetation, low cloud tearing across the flanks and pooling in the saddles between peaks, everything desaturated under flat overcast light.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">02</span><h2>Plate development</h2>
+      <p>Four passes. Each note below came from a markup, not from theory.</p>
+    </div>
+
+    <div class="grid2">
+      <figure>
+        <img class="shot" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_063604_fc9aff8e-6ed6-403f-8d46-3d12f4a4d9ec.png"
+          alt="First plate: cockpit interior crushed dark, sunny exterior, pilots in silhouette.">
+        <figcaption>Plate 01 · fc9aff8e — angle right, interior crushed, weather too sunny</figcaption>
+      </figure>
+      <figure>
+        <img class="shot" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_065241_b07a9204-a1cb-45a1-b9d5-fba2e3c0a8a7.png"
+          alt="Second plate: overcast weather, lifted interior fill, cyclic sticks wrongly visible.">
+        <figcaption>Plate 02 · b07a9204 — weather fixed, fill lifted, cyclics still wrong</figcaption>
+      </figure>
+      <figure>
+        <img class="shot" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_070655_933bce66-e539-4ff4-8fad-ae95b4c9d805.png"
+          alt="Third plate: controls removed, karst layered in depth but at uniform height.">
+        <figcaption>Plate 03 · 933bce66 — controls gone, karst still one height</figcaption>
+      </figure>
+      <figure>
+        <img class="shot" loading="lazy"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_071725_90c52520-6d05-409f-8671-92aae4634e4a.png"
+          alt="Fourth plate: karst skyline varied in height with gaps, approved for motion.">
+        <figcaption>Plate 04 · 90c52520 — skyline varied, approved</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">03</span><h2>Note log</h2>
+      <p>What was wrong, and what actually fixed it.</p>
+    </div>
+
+    <ol class="log">
+      <li>
+        <div>
+          <h3>Interior crushed</h3>
+          <p>The cabin sat at flat black with no form in the helmets, shoulders or seat backs.</p>
+          <span class="why"><b>Fix:</b> describe the fill as a physical source, not a level — soft green bounce coming up off the canopy through the chin bubbles and side glass. From below and the sides, never overhead. Naming the source keeps it honest.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Cyclic in the wrong place</h3>
+          <p>The stick sat out to the pilot's right, reaching toward the centre console. On a Huey it rises from the floor between the knees. Repositioning it once moved it inboard instead, which was worse.</p>
+          <span class="why"><b>Fix:</b> stop repositioning and remove it. From a high angle behind the seats you would never see the cyclic at all — it is occluded by the seat backs and the pilots' own bodies. An object that is not in frame cannot be drawn wrong.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>The pilots read as twins</h3>
+          <p>Helmet crowns level, same build, same posture. One asset used twice.</p>
+          <span class="why"><b>Fix:</b> give the difference a measurable form — the co-pilot's helmet crown sits clearly below the hero's, shoulders marginally narrower. Then separate histories: distinct scratch and chip patterns, decal placement, flight suit fade and staining.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Too sunny</h3>
+          <p>Bright direct light and blue-white sky, which broke continuity with the monsoon on the ground.</p>
+          <span class="why"><b>Fix:</b> overcast stated positively and the alternatives banned by name — no direct sun, no hard shadows, no sparkling highlights, no blue sky, no sunny look.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Karst at one height</h3>
+          <p>Three depth layers produced depth but not elevation variety. Depth and height are different axes; only one had been specified.</p>
+          <span class="why"><b>Fix:</b> give a count at each tier — one clearly tallest and dominant, two or three at roughly two-thirds, several low humps barely clearing the canopy, and explicit gaps where the ridge drops away.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Dead instrument panel</h3>
+          <p>Once the fill came up, the console read as inert.</p>
+          <span class="why"><b>Fix:</b> subtle needle drift, a dim glow, occasional red caution lamps. No plate rebuild needed — the geometry was already there; only change over time was missing. Accepting that the instrument logic will be nonsense at close inspection is part of the deal.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Glass strikes read fake</h3>
+          <p>Rounds hitting the windscreen produced unconvincing cracked-glass stars.</p>
+          <span class="why"><b>Fix:</b> cut them entirely rather than improve them, and move the hits to the belly where they are conveyed by jolt and sound alone. What is not shown cannot look fake.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Tracer centred ahead</h3>
+          <p>All fire clustered in the windscreen, reading as a single threat dead ahead rather than an ambush.</p>
+          <span class="why"><b>Fix:</b> three separately numbered origins — rising from below and passing under the nose, coming in laterally from the left karst past the left windows, and from the right karst past the right windows, with the lateral rounds explicitly never entering the windscreen view.</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">04</span><h2>The shot, in beats</h2>
+      <p>Six seconds, structured as two acts rather than one continuous action.</p>
+    </div>
+    <div class="beats">
+      <div class="beat">
+        <span class="t">00:00 — 00:02</span>
+        <h3>Routine</h3>
+        <p>Driving hard and low up the valley. Canopy ripping past, mist tearing by, karst parallaxing at different rates by depth. Pilots working loose and unposed — a glance out a side window, the co-pilot flicking a switch without looking up. Panel alive but quiet. Camera settled.</p>
+      </div>
+      <div class="beat">
+        <span class="t">00:02 — the break</span>
+        <h3>Ambush</h3>
+        <p>Fire erupts from many positions, staggered rather than simultaneous — one opens, another joins late, one fires a burst and stops. Three axes: up from below, in from the left karst, in from the right karst. Discrete arcing rounds, not beams.</p>
+      </div>
+      <div class="beat">
+        <span class="t">00:02 — 00:06</span>
+        <h3>Taking hits</h3>
+        <p>Rounds punch the belly — conveyed only by violent airframe jolt and sound. A red caution lamp snaps on hard at the first impact, holds, then flashes irregularly. Pilots react out of sync, heads snapping toward the side windows. The operator is knocked off framing with each hit and fights it back, progressively rougher.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">05</span><h2>Motion</h2>
+      <p>Cinema Studio Video 3.0, off the approved plate.</p>
+    </div>
+    <div class="reels">
+      <figure>
+        <p class="slug"><span>Job 45f0f3e5 · pass one</span>First motion</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_071725_90c52520-6d05-409f-8671-92aae4634e4a.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_072448_45f0f3e5-aa33-406d-aefb-89b2529ecbc4.mp4"></video>
+        <figcaption>Two-act structure established · tracer reads outgoing · glass strikes present</figcaption>
+      </figure>
+      <figure>
+        <p class="slug"><span>Job 3ba4f0ba · pass two</span>Final</p>
+        <video controls preload="metadata"
+          poster="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_071725_90c52520-6d05-409f-8671-92aae4634e4a.png"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3ILj201rK7AaiazF7ruefMfDVlZ/hf_20260828_074708_3ba4f0ba-dc30-4dc8-84eb-85510f7ecc22.mp4"></video>
+        <figcaption>20% faster · three fire axes · glass strikes removed · belly hits · escalating operator</figcaption>
+      </figure>
+    </div>
+    <div class="prose" style="margin-top:2rem">
+      <p><strong>An unplanned gift.</strong> The final pass dips down into the valley — a move nothing in the prompt asked for. Worth keeping when it shows up.</p>
+      <p><strong>The one that would not hold.</strong> Tracer direction still reads as outgoing in places, despite being specified as hard as it can be. This is probably structural: direction of travel is only readable from scale change and acceleration across frames, and with grain, motion blur and a shaking camera on top, an approaching round and a receding one look nearly identical. The model has no depth model to anchor it — the same ambiguity as a mirrored object, expressed in time rather than space. Rounds passing very close to the glass, and rounds that start dim in haze and brighten as they close, are the levers left to try.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">06</span><h2>What this shot taught</h2>
+    </div>
+    <div class="rules">
+
+      <div class="rule">
+        <h3>Remove, don't reposition</h3>
+        <p>The cyclic was placed wrong twice. The fix was not a third position but recognising it would be occluded from this angle and cutting it from frame.</p>
+        <code class="no">✕ "cyclic between the pilot's knees"</code>
+        <code>✓ "from this high angle the cyclics are hidden below the seat backs — no sticks, no controls, no hands visible; forearms drop out of view"</code>
+      </div>
+
+      <div class="rule">
+        <h3>Depth is not height</h3>
+        <p>Three depth layers gave three distances at one elevation. Variety on one axis says nothing about the other.</p>
+        <code>✓ "one clearly tallest, two or three at two-thirds, several low humps barely clearing the canopy, and gaps where the ridge drops away"</code>
+      </div>
+
+      <div class="rule">
+        <h3>Light by source, not by level</h3>
+        <p>"More fill" is a dial. A named physical source produces a believable result and stops the model inventing an overhead key.</p>
+        <code>✓ "soft green bounce up off the canopy through the chin bubbles and side glass — from below and the sides, no overhead source"</code>
+      </div>
+
+      <div class="rule">
+        <h3>Number the origins</h3>
+        <p>Multiple threat directions collapse into one unless each is given its own numbered origin, path and exit.</p>
+        <code>✓ "1. from below, under the nose. 2. from the left karst, past the left windows. 3. from the right karst, past the right windows — these never enter the windscreen view"</code>
+      </div>
+
+      <div class="rule">
+        <h3>Cut what looks fake</h3>
+        <p>Cracked glass could not be made convincing. Moving the hits to the belly and implying them through jolt and sound removed the problem instead of iterating on it.</p>
+      </div>
+
+      <div class="rule">
+        <h3>Give effects their failure mode</h3>
+        <p>Tracer only reads as tracer when it is described against what it must not become.</p>
+        <code>✓ "discrete rounds that climb, arc and tumble — not laser beams, not sci-fi bolts, not hyperspace streaks, not a wall of light"</code>
+      </div>
+
+      <div class="rule">
+        <h3>Let the operator react late</h3>
+        <p>A camera that jolts on the same frame as the impact reads as staged. A beat of delay, a lost frame, a correction — that reads as documented.</p>
+      </div>
+
+      <div class="rule">
+        <h3>Not everything needs a new plate</h3>
+        <p>Panel life needed no rebuild: the geometry was already there, only change over time was missing. Knowing which notes are plate-level and which are motion-level saves a generation each time.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bhead">
+      <span class="n">07</span><h2>Job ledger</h2>
+    </div>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Stage</th><th>Model</th><th>Content</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td>Plate 01</td><td>Cinema Studio 2.5</td><td>First build — angle established, interior crushed, sunny</td><td class="id">fc9aff8e</td></tr>
+          <tr><td>Plate 02</td><td>Cinema Studio 2.5</td><td>Overcast weather, fill lifted, karst introduced</td><td class="id">b07a9204</td></tr>
+          <tr><td>Plate 03</td><td>Cinema Studio 2.5</td><td>Controls removed, height difference, karst in depth</td><td class="id">933bce66</td></tr>
+          <tr><td>Plate 04</td><td>Cinema Studio 2.5</td><td>Skyline height variation — approved</td><td class="id">90c52520</td></tr>
+          <tr><td>Motion 01</td><td>Cinema Studio Video 3.0</td><td>6s — two acts, panel life, first tracer pass</td><td class="id">45f0f3e5</td></tr>
+          <tr><td>Motion 02</td><td>Cinema Studio Video 3.0</td><td>6s — faster, three axes, belly hits, caution lamp</td><td class="id">3ba4f0ba</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Valley run · 08.28.2026 · Higgsfield</p>
+    <p>Character and likeness wholly synthetic</p>
+  </div>
+</footer>
+
+</body>
+</html>
